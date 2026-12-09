@@ -1,0 +1,19 @@
+version: 2.1
+
+jobs:
+  test-ui:
+    docker:
+      - image: mcr.microsoft.com/playwright/python:v1.49.0-noble
+    steps:
+      - checkout
+      - run:
+          name: Install Python dependencies
+          command: pip install -r requirements.txt
+      - run:
+          name: Run Playwright UI tests
+          command: pytest -v
+
+workflows:
+  build-and-test:
+    jobs:
+      - test-ui
