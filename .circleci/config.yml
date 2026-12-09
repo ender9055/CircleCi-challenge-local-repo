@@ -3,7 +3,7 @@ version: 2.1
 jobs:
   test-ui:
     docker:
-      - image: mcr.microsoft.com/playwright/python:v1.49.0-noble
+      - image: mcr.microsoft.com/playwright/python:v1.65.3-noble
     steps:
       - checkout
       - run:
